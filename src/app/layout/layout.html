@@ -1,0 +1,159 @@
+<div class="flex h-screen bg-bg-primary text-fg-primary overflow-hidden">
+
+    <!-- Sidebar for Desktop -->
+    <aside
+        class="hidden md:flex flex-col sticky top-0 h-screen bg-bg-secondary border-r border-border-light transition-all duration-300 z-40"
+        [ngClass]="sidebarOpen ? 'w-64' : 'w-20'">
+        <!-- Sidebar Header -->
+        <div class="p-6 flex items-center border-b border-border-light"
+            [ngClass]="sidebarOpen ? 'justify-between' : 'justify-center'">
+            <div *ngIf="sidebarOpen" class="flex items-center gap-3">
+                <img src="/favicon.ico" alt="Brand Logo" class="w-8 h-8 object-contain" />
+                <!-- <h2
+                    class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gold-accent to-yellow-600">
+                    Pinnacle Track</h2> -->
+            </div>
+            <button (click)="toggleSidebar()" class="text-fg-secondary hover:text-gold-accent transition-colors">
+                <lucide-icon [img]="Menu" [size]="24"></lucide-icon>
+            </button>
+        </div>
+
+        <!-- Navigation Area -->
+        <nav class="flex-1 py-6 flex flex-col gap-2 overflow-y-auto overflow-x-hidden">
+
+            <a *ngFor="let item of navItems" [routerLink]="item.path"
+                routerLinkActive="bg-blue-glow border-r-4 border-blue-accent text-fg-primary"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="flex items-center gap-4 py-3.5 px-6 text-fg-secondary hover:bg-white/5 transition-all border-r-4 border-transparent rounded-lg">
+
+                <lucide-icon [img]="item.icon" [size]="20"></lucide-icon>
+                <span class="font-medium">{{ item.label }}</span>
+            </a>
+        </nav>
+
+        <div class="px-6 py-4 flex justify-between gap-4 border-t border-border-light mt-auto">
+            <a href="https://www.instagram.com/pinnacle.track?igsh=MTN5cmQyeHU2Y3podA%3D%3D&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10">
+          <lucide-icon [img]="Instagram" [size]="20"></lucide-icon>
+        </a>
+        <a href="https://x.com/pinnacletrackx?s=21" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10">
+          <lucide-icon [img]="Twitter" [size]="20"></lucide-icon>
+        </a>
+        <a href="https://www.tiktok.com/@pinnacle.track?_r=1&_t=ZS-95J9fWbNQov" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10" title="TikTok">
+              <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 24 24" 
+              fill="currentColor" 
+              class="w-6 h-6">
+              <path d="M12.75 2h2.25a5.25 5.25 0 0 0 5.25 5.25v2.25a7.5 7.5 0 0 1-5.25-2.25v7.5a5.25 5.25 0 1 1-5.25-5.25c.26 0 .52.02.75.06v2.28a3 3 0 1 0 2.25 2.91V2z"/>
+            </svg>
+        </a>
+        </div>
+
+        <!-- Footer Logout -->
+        <div class="p-6 border-t border-border-light">
+            <button (click)="logout()"
+                class="flex items-center gap-4 w-full p-3 rounded-xl text-danger hover:bg-danger/10 transition-colors"
+                [ngClass]="sidebarOpen ? 'justify-start' : 'justify-center'">
+                <lucide-icon [img]="LogOut" [size]="20" class="shrink-0"></lucide-icon>
+                <span *ngIf="sidebarOpen" class="font-medium truncate">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay & Drawer -->
+    <div *ngIf="mobileMenuOpen" class="fixed inset-0 bg-black/50 z-40 md:hidden backdrop-blur-sm"
+        (click)="toggleMobileMenu()"></div>
+
+    <aside
+        class="fixed inset-y-0 left-0 w-64 bg-bg-secondary border-r border-border-light z-50 transform transition-transform duration-300 md:hidden flex flex-col"
+        [ngClass]="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'">
+        <div class="p-6 flex items-center justify-between border-b border-border-light">
+            <div class="flex items-center gap-3">
+                <img src="/favicon.ico" alt="Brand Logo" class="w-8 h-8 object-contain" />
+                <!-- <h2
+                    class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gold-accent to-yellow-600">
+                    FX Journal</h2> -->
+            </div>
+            <button (click)="toggleMobileMenu()" class="text-fg-secondary hover:text-white">
+                <lucide-icon [img]="X" [size]="24"></lucide-icon>
+            </button>
+        </div>
+        <nav class="flex-1 py-6 flex flex-col gap-2 overflow-y-auto overflow-x-hidden">
+
+            <a *ngFor="let item of navItems" [routerLink]="item.path"
+                routerLinkActive="bg-blue-glow border-r-4 border-blue-accent text-fg-primary"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="flex items-center gap-4 py-3.5 px-6 text-fg-secondary hover:bg-white/5 transition-all border-r-4 border-transparent rounded-lg">
+
+                <lucide-icon [img]="item.icon" [size]="20"></lucide-icon>
+                <span class="font-medium">{{ item.label }}</span>
+            </a>
+        </nav>
+        <div class="px-6 py-4 flex justify-between gap-4 border-t border-border-light mt-auto">
+            <a href="https://www.instagram.com/pinnacle.track?igsh=MTN5cmQyeHU2Y3podA%3D%3D&utm_source=qr" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10">
+          <lucide-icon [img]="Instagram" [size]="20"></lucide-icon>
+        </a>
+        <a href="https://x.com/pinnacletrackx?s=21" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10">
+          <lucide-icon [img]="Twitter" [size]="20"></lucide-icon>
+        </a>
+        <a href="https://www.tiktok.com/@pinnacle.track?_r=1&_t=ZS-95J9fWbNQov" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-fg-secondary hover:text-gold-accent hover:bg-white/10 transition-colors border border-white/10" title="TikTok">
+              <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              viewBox="0 0 24 24" 
+              fill="currentColor" 
+              class="w-6 h-6">
+              <path d="M12.75 2h2.25a5.25 5.25 0 0 0 5.25 5.25v2.25a7.5 7.5 0 0 1-5.25-2.25v7.5a5.25 5.25 0 1 1-5.25-5.25c.26 0 .52.02.75.06v2.28a3 3 0 1 0 2.25 2.91V2z"/>
+            </svg>
+        </a>
+        </div>
+        <div class="p-6 border-t border-border-light">
+            <button (click)="logout()"
+                class="flex items-center gap-4 w-full p-3 rounded-xl text-danger hover:bg-danger/10">
+                <lucide-icon [img]="LogOut" [size]="20"></lucide-icon>
+                <span class="font-medium">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+        <!-- Topbar -->
+        <header
+            class="h-20 bg-bg-primary/80 backdrop-blur-xl border-b border-border-light sticky top-0 z-30 flex items-center justify-between px-4 md:px-8">
+
+            <!-- Mobile Menu Toggle -->
+            <button (click)="toggleMobileMenu()" class="md:hidden text-fg-secondary">
+                <lucide-icon [img]="Menu" [size]="24"></lucide-icon>
+            </button>
+
+            <div class="flex-1"></div> <!-- Spacer -->
+
+            <!-- Right actions -->
+            <div class="flex items-center gap-6">
+                <button class="text-fg-secondary hover:text-gold-accent transition-colors relative">
+                    <lucide-icon [img]="Bell" [size]="20"></lucide-icon>
+                    <span
+                        class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-danger rounded-full border border-bg-primary"></span>
+                </button>
+
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-sm font-semibold text-fg-primary group-hover:text-gold-accent transition-colors">
+                            {{userDetails?.firstName}} {{userDetails?.lastName}}</p>
+                        <!-- <p class="text-xs text-blue-accent font-medium">Pro Member</p> -->
+                    </div>
+                    <lucide-icon [img]="UserCircle" [size]="36" class="text-fg-muted"></lucide-icon>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Router -->
+        <div class="flex-1 p-4 md:p-8 overflow-y-auto">
+            <div class="max-w-[1400px] mx-auto animate-fade-in">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+
+    </main>
+</div>

@@ -1,0 +1,55 @@
+<div class="max-w-4xl mx-auto pb-12">
+
+    <div class="mb-8">
+        <h1
+            class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gold-accent to-yellow-600 mb-1">
+            Create Module</h1>
+        <p class="text-fg-secondary">Create new module.</p>
+    </div>
+
+    <div class="glass-panel p-6 sm:p-8">
+        <form  [formGroup]="formGroup" class="flex flex-col gap-8">
+
+            <!-- Header / Name -->
+            <div class="flex items-center gap-4 mb-4">
+                <div
+                    class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-glow to-blue-glow border border-gold-glow flex items-center justify-center shrink-0 shadow-glow-gold">
+                    <lucide-icon [img]="ShieldCheck" [size]="28" class="text-gold-accent"></lucide-icon>
+                </div>
+                <div class="flex-1 relative">
+                    <input formControlName="name" type="text" name="name" placeholder="e.g. London Breakout"
+                        class="bg-transparent border-none text-fg-primary text-base font-bold w-full outline-none placeholder:text-fg-muted"
+                        required />
+                    <div class="h-0.5 bg-gradient-to-r from-gold-accent to-transparent w-full mt-2"></div>
+                    <small class="text-danger block mt-1" *ngIf="formGroup.get('name')?.touched && formGroup.get('name')?.errors?.['required']">
+                        This field is required
+                    </small>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="flex flex-col gap-2">
+                <label class="input-label" for="desc">Module Description</label>
+                <textarea formControlName="description" id="desc" name="description" class="input-field resize-y"
+                    placeholder="Briefly describe the mechanics of this strategy..." rows="3"
+                    ></textarea>
+                <small class="text-danger block mt-1" *ngIf="formGroup.get('description')?.touched && formGroup.get('description')?.errors?.['required']">
+                    Description is required
+                </small>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row justify-end border-t border-border-light pt-8 gap-4">
+                <button (click)="discard()"  class="btn-secondary w-full sm:w-auto">Discard</button>
+                <button 
+                    [disabled]="formGroup.invalid"
+                    (click)="isEdit ? updateStrategy() : onSubmit()" type="submit" class="btn-gold w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed">
+                    <lucide-icon [img]="Save" [size]="18"></lucide-icon>
+                    <span>{{ isEdit ?'Update Module' : 'Create Module'}}</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
